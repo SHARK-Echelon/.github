@@ -59,9 +59,13 @@ git config --global user.email "你的GitHub注册邮箱"
 
 ---
 
-## 第四步：下载基础框架并上传你的代码
+## 第四步：上传代码（按你的情况二选一）
 
-### 1. 克隆基础框架到本地
+---
+
+### 情况 A：基于梯队基础框架开发（F4 / H7 模板）
+
+#### 1. 克隆基础框架到本地
 
 在存放代码的目录（**路径不要包含中文**，例如 `D:\RM`）空白处右键 → **Open Git Bash here**，执行其中一条命令：
 
@@ -74,7 +78,7 @@ git config --global user.email "你的GitHub注册邮箱"
   git clone https://github.com/SHARK-Echelon/BasicFramework_H7.git
   ```
 
-### 2. 创建并切换到你自己的开发分支
+#### 2. 创建并切换到你自己的开发分支
 
 > [!WARNING]
 > **严禁直接向 `main` 分支推送代码或使用 `git push -f`！** `main` 分支作为梯队稳定模板，每位队员统一在自己的分支上开发和提交。
@@ -86,9 +90,9 @@ cd BasicFramework_F4
 git checkout -b zhangsan-gimbal
 ```
 
-### 3. 提交并上传代码（两种方式任选其一）
+#### 3. 提交并上传代码（两种方式任选其一）
 
-#### 方式一：命令行上传（推荐）
+**方式一：命令行上传（推荐）**
 
 在项目目录打开 Git Bash（或 VSCode 终端）执行：
 
@@ -113,7 +117,7 @@ git commit -m "本次修改说明"
 git push
 ```
 
-#### 方式二：VSCode 图形界面上传
+**方式二：VSCode 图形界面上传**
 
 1. 用 VSCode 打开 clone 下来的项目文件夹。
 2. 确认左下角显示的是**你自己的分支**（若仍是 `main`，点击左下角分支名 → **Create new branch** 新建个人分支）。
@@ -122,9 +126,64 @@ git push
 5. 点击 **提交（Commit）**（若弹窗提示“是否自动暂存更改”，点击 **是 / Always**）。
 6. 提交完成后点击 **发布分支（Publish Branch）** 或 **同步更改（Sync Changes）** 即可上传。
 
-### 4. 确认上传成功
+#### 4. 确认上传成功
 
 打开对应仓库页面（如 https://github.com/SHARK-Echelon/BasicFramework_F4 ），点击左上角分支下拉框（默认显示 `main`），能看到你的分支和提交记录即表示上传成功。
+
+---
+
+### 情况 B：上传自己本地已写好的独立代码（新建个人/任务仓库）
+
+如果你自己本地已经写好了工程（例如单片机作业、Keil 工程、模块测试代码等），可以按以下步骤上传到组织：
+
+#### 1. 在组织下新建一个空仓库
+1. 打开组织主页 https://github.com/SHARK-Echelon ，点击绿色按钮 **New**（或 **New repository**）。
+2. **Repository name（仓库名）** 建议按规范命名，方便区分是谁的代码，例如：`zhangsan-can-motor` 或 `26-zhangsan-task1`（仅支持英文字母、数字和 `-`）。
+3. 可见性按负责人要求选择 **Public** 或 **Private**。
+4. **不要勾选** `Add a README file` / `.gitignore` / `license`（保持完全空仓库，避免冲突），点击 **Create repository**。
+5. 创建后会看到仓库地址，例如：`https://github.com/SHARK-Echelon/你的仓库名.git`。
+
+#### 2. 添加 `.gitignore`（防止把编译垃圾文件传上去）
+如果项目根目录还没有 `.gitignore` 文件，建议新建一个名为 `.gitignore` 的文件，贴入以下常用嵌入式忽略规则：
+```gitignore
+build/
+Objects/
+Listings/
+DebugConfig/
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lnp
+*.uvguix.*
+*.jdebug*
+```
+
+#### 3. 将本地代码推送到新建的仓库
+
+**方式一：命令行上传（推荐）**
+
+进入你自己的代码文件夹 → 空白处右键 **Open Git Bash here**，依次执行（把最后两行里的仓库名换成你刚建的）：
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/SHARK-Echelon/你的仓库名.git
+git push -u origin main
+```
+
+> [!TIP]
+> - 首次 `git push` 会弹出浏览器登录授权窗口，点 **Sign in with your browser** → **Authorize** 即可。
+> - 之后代码有更新，只需在项目目录执行 `git add .` → `git commit -m "修改说明"` → `git push`。
+
+**方式二：网页直接拖拽上传（仅适合文件很少的临时作业）**
+
+如果只有几个 `.c`/`.h` 文件且还没来得及装 Git：在新建好的空仓库页面点击 **uploading an existing file**，把源码文件拖进去，写一句说明后点击 **Commit changes** 即可（注意不要拖 `build/`、`Objects/` 等编译目录）。
 
 ---
 
